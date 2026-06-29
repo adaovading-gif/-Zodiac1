@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ຕຳລາເບິ່ງດວງພື້ນເມືອງ - ດວງວັນເກີດ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient-start: #FBF8F3;
+      --bg-gradient-end: #F5EFE6;
+      --text-dark: #1A1A1A;
+      --text-muted: #555555;
+      --accent-green: #1EA966;
+      --accent-green-hover: #178752;
+      --card-bg: #FFFFFF;
+      --border-color: rgba(0, 0, 0, 0.06);
+      --font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 500px, #FFFFFF 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- NAVIGATION --- */
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+ .logo-icon {
+      width: 50px;
+      height: 50px;
+    
+      border-radius: 6px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    nav a.active {
+      position: relative;
+      color: var(--accent-green);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      max-width: 1000px;
+      margin: 40px auto 30px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    /* --- MAIN CONTENT & GRID --- */
+    .main-content {
+      background: #FFFFFF;
+      padding: 60px 20px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+    }
+
+    .badge {
+      background: #E8F7F0;
+      color: var(--accent-green);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .day-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      padding: 0 10px;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .day-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Custom Color Dots (Replacing Emojis) */
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50px;
+      flex-shrink: 0;
+      margin-top: 4px;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+    }
+/*     
+    .dot-sunday { background-color: #E11D48; }
+    .dot-monday { background-color: #FBBF24; }
+    .dot-tuesday { background-color: #F472B6; }
+    .dot-wednesday { background-color: #10B981; }
+    .dot-thursday { background-color: #F97316; }
+    .dot-friday { background-color: #3B82F6; }
+    .dot-saturday { background-color: #8B5CF6; } */
+
+    .day-content {
+      flex-grow: 1;
+    }
+
+    .day-head {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .day-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* --- DISCLAIMER --- */
+    .disclaimer-section {
+      max-width: 1200px;
+      margin: 60px auto 0 auto;
+      padding: 0 10px;
+    }
+
+    .disclaimer-box {
+      background: #FFF9F2;
+      border: 1px solid #FFEAD2;
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .disclaimer-icon-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #B25E00;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .disclaimer-content h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #B25E00;
+    }
+
+    .disclaimer-content p {
+      font-size: 0.9rem;
+      color: #7A4600;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="./index.html" class="logo">
+      <img src="./horoscope.png" alt="Logo" class="logo-icon">
+    <div class="logo-icon"></div>
+        <span>ຕຳລາພື້ນເມືອງ</span>
+      </a>
+    <nav>
+      <a href="index.html">ໜ້າຫຼັກ</a>
+      <a href="zodiac.html">12 ລາສີ</a>
+      <a href="birthday.html" class="active">ດວງວັນເກີດ</a>
+      <a href="month.html">ດວງເດືອນເກີດ</a>
+      <a href="year.html">ດວງປີເກີດ</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">
+      ຄຳທຳນາຍປະຈຳວັນເກີດ(ວັນຈັນ - ວັນອາທິດ)
+    </h1>
+  </section>
+
+  <main class="main-content">
+    <div class="section-header">
+      <span class="badge">ຕາມການທຳນາຍ</span>
+      <h2 class="section-title">ອຸປະນิໄສຕາມວັນເກີດທັງ 7 ມື້</h2>
+    </div>
+
+    <div class="day-grid">
+      <div class="day-card">
+        <div class="color-dot dot-sunday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນອາທິດ</div>
+          <div class="day-text">ເປັນຄົນໃຈຮ້ອນ ມັກຄວາມໄວແຕ່ມີຈິດໃຈດີ, ມີຄວາມເປັນຜູ້ນຳສູງ, ເປັນຄົນຮັກກຽດສັກສີ ແລະ ມີຄວາມທະເຍີທະຍານ. ມີຄວາມຕັ້ງໃຈແນ່ວແນ່ໃນການເຮັດວຽກ, ມັກຄວາມທ້າທາຍ ແລະ ບໍ່ຍອມແພ້ຕໍ່ອຸປະສັກໄດ້ງ່າຍໆ.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-monday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນຈັນ</div>
+          <div class="day-text">ເປັນຄົນປາກຫວານ, ອ່ອນໂຍນ, ໃຈອ່ອນ ແລະ ມີຄວາມເມດຕາສູງ ມັກຊ່ວຍເຫຼືອຄົນອື່ນຢູ່ສະເໝີ. ມີພອນສະຫວັນໂດດເດັ່ນດ້ານສິລະປະ ແລະ ການຈິນຕະນາການ, ເປັນຄົນມີສະເໜ່ໃນການເວົ້າຈາ ເຮັດໃຫ້ມີຄົນຮັກແພງຫຼາຍ.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-tuesday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນອັງຄານ</div>
+          <div class="day-text">ເປັນຄົນກ້າຫານ, ເດັດດ່ຽວ, ເວົ້າຈາຕົງໄປຕົງມາ ແລະ ຈິງໃຈ. ຮັກໝູ່ເພື່ອນ ແລະ ພ້ອມປົກປ້ອງຄົນທີ່ຮັກ, ມີຄວາມອົດທົນສູງຕໍ່ຄວາມຍາກລຳບາກ, ມັກການຕໍ່ສູ້ ແລະ ຝ່າຟັນເພື່ອໃຫ້ບັນລຸເປົ້າໝາຍທີ່ຕັ້ງໄວ້.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-wednesday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນພຸດ</div>
+          <div class="day-text">ເປັນຄົນສະຫຼາດຫຼັກແຫຼມ, ມີປັນຍາດີ ແລະ ມີວາທະສິນໃນການເຈລະຈາ. ສາມາດເຂົ້າກັບຄົນໄດ້ງ່າຍໃນທຸກສັງຄົມ, ຮຽນຮູ້ສິ່ງໃໝ່ໆ ໄດ້ໄວ, ມີໄຫວພິບດີເລີດ ແລະ ເໝາະສົມກັບການເຮັດທຸລະກິດ ຫຼື ການຕິດຕໍ່ປະສານງານ.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-thursday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນພະຫັດ</div>
+          <div class="day-text">ເປັນຄົນມັກສະແຫວງຫາຄວາມຮູ້, ຮັກຄວາມຍຸດຕິທຳ ແລະ ມີຄຸນນະທຳສູງ. ເປັນທີ່ພິ່ງ, ທີ່ປຶກສາ ແລະ ເປັນຜູ້ໃຫ້ຄຳແນະນຳທີ່ດີແກ່ຄົນອ້ອມຂ້າງ, ມັກຄວາມສະຫງົບ, ມີຄວາມຮອບຄອບ ແລະ ເປັນຜູ້ໃຫຍ່ເກີນອາຍຸ.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-friday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນສຸກ</div>
+          <div class="day-text">ເປັນຄົນຮັກສວຍຮັກງາມ, ມີສະເໜ່ດຶງດູດດ້ານຄວາມຮັກ ແລະ ມັກຄວາມສຸນທະລີ. ຮັກສຽງເພງ, ສິລະປະ, ແລະ ຄວາມສະດວກສະບາຍໃນຊີວິດ, ເປັນຄົນອາລົມດີ, ເບິ່ງໂລກໃນແງ່ດີ ແລະ ມັກສ້າງຄວາມສຸກໃຫ້ກັບຕົນເອງ ແລະ ຜູ້ອື່ນ.</div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="color-dot dot-saturday"></div>
+        <div class="day-content">
+          <div class="day-head">ວັນເສົາ</div>
+          <div class="day-text">ເປັນຄົນຄິດຮອບຄອບ, ມັກເກັບຄວາມຮູ້ສຶກ ແລະ ເກັບກົດອານົມໄດ້ດີ. ເປັນຄົນຈິງຈັງກັບຊີວິດ, ມີຄວາມຮັບຜິດຊອບສູງ, ເດັດດ່ຽວ ແລະ ໜັກແໜ້ນ, ບໍ່ມັກຄວາມວຸ້ນວາຍ ແລະ ມີຄວາມອົດທົນເປັນເລີດໃນການສ້າງອະນາຄົດ.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-section">
+      <div class="disclaimer-box">
+        <div class="disclaimer-icon-dot"></div>
+        <div class="disclaimer-content">
+          <h4>ຂໍ້ຄວນພິຈາລະນາ</h4>
+          <p>    ກະລຸນາພິຈາລະນາຢ່າງຮອບຄອບ ນີ້ຄືຄວາມເຊື່ອສ່ວນບຸກຄົນ ແລະ
+              ວິຖີຊີວິດພື້ນເມືອງ ທີ່ຈັດເຮັດຂຶ້ນເພື່ອຄວາມບັນເທີງ ແລະ
+              ສຶກສາວັດທະນະທຳເທົ່ານັ້ນ.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>

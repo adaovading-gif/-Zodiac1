@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="lo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ຕຳລາເບິ່ງດວງພື້ນເມືອງ - ດວງປີເກີດ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-gradient-start: #fbf8f3;
+        --bg-gradient-end: #f5efe6;
+        --text-dark: #1a1a1a;
+        --text-muted: #555555;
+        --accent-green: #1ea966;
+        --accent-green-hover: #178752;
+        --gold-accent: #b38f2d;
+        --danger-accent: #c94444;
+        --card-bg: #ffffff;
+        --border-color: rgba(0, 0, 0, 0.06);
+        --font-family: "Noto Sans Lao", "Inter", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-family);
+        background: linear-gradient(
+          180deg,
+          var(--bg-gradient-start) 0%,
+          var(--bg-gradient-end) 500px,
+          #ffffff 100%
+        );
+        color: var(--text-dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* --- NAVIGATION --- */
+      header {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-dark);
+      }
+
+      .logo-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+      }
+
+      nav {
+        display: flex;
+        gap: 32px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: opacity 0.2s;
+      }
+
+      nav a:hover {
+        opacity: 0.7;
+      }
+
+      nav a.active {
+        position: relative;
+        color: var(--accent-green);
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        max-width: 1000px;
+        margin: 40px auto 30px auto;
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+        word-break: keep-all;
+      }
+
+      .title-image-mask {
+        display: inline-block;
+        width: 120px;
+        height: 65px;
+        border-radius: 100px;
+        background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        background-image: url("https://images.unsplash.com/photo-1534330207526-8e81f10ece37?auto=format&fit=crop&w=300&q=80");
+        background-size: cover;
+        background-position: center;
+        vertical-align: middle;
+        margin: 0 12px;
+        transform: translateY(-4px);
+      }
+
+      /* --- MAIN CONTENT & GRID --- */
+      .main-content {
+        background: #ffffff;
+        padding: 60px 20px;
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.02);
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 50px auto;
+      }
+
+      .badge {
+        background: #e8f7f0;
+        color: var(--accent-green);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .animal-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        padding: 0 10px;
+      }
+
+      .animal-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 32px 24px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .animal-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Status Tags */
+      .animal-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+      }
+
+      .animal-card.normal::before {
+        background: var(--accent-green);
+      }
+
+      .animal-card.gold::before {
+        background: var(--gold-accent);
+      }
+
+      .animal-card.danger::before {
+        background: var(--danger-accent);
+      }
+
+      .animal-head {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-dark);
+        border-bottom: 1px dashed var(--border-color);
+        padding-bottom: 10px;
+      }
+
+      .animal-card.gold .animal-head {
+        color: var(--gold-accent);
+      }
+
+      .animal-card.danger .animal-head {
+        color: var(--danger-accent);
+      }
+
+      .animal-text {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        text-align: justify;
+      }
+
+      .animal-text p {
+        margin-bottom: 10px;
+      }
+
+      .animal-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* --- DISCLAIMER --- */
+      .disclaimer-section {
+        max-width: 1200px;
+        margin: 60px auto 0 auto;
+        padding: 0 10px;
+      }
+
+      .disclaimer-box {
+        background: #fff9f2;
+        border: 1px solid #ffead2;
+        border-radius: 20px;
+        padding: 24px 32px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .disclaimer-icon {
+        font-size: 1.2rem;
+        margin-top: 2px;
+      }
+
+      .disclaimer-content h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #b25e00;
+      }
+
+      .disclaimer-content p {
+        font-size: 0.9rem;
+        color: #7a4600;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 900px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .title-image-mask {
+          width: 90px;
+          height: 50px;
+        }
+
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="./index.html" class="logo">
+      <img src="./horoscope.png" alt="Logo" class="logo-icon">
+    <div class="logo-icon"></div>
+        <span>ຕຳລາພື້ນເມືອງ</span>
+      </a>
+      <nav>
+        <a href="index.html">ໜ້າຫຼັກ</a>
+        <a href="zodiac.html">12 ລາສີ</a>
+        <a href="birthday.html">ດວງວັນເກີດ</a>
+        <a href="month.html">ດວງເດືອນເກີດ</a>
+        <a href="year.html" class="active">ດວງປີເກີດ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">
+        ຄຳທຳນາຍປະຈຳປີເກີດ <span class="title-image-mask"></span> (12 ນາມສັດ)
+      </h1>
+    </section>
+
+    <main class="main-content">
+      <div class="section-header">
+        <span class="badge">ຜົນການທຳນາຍ</span>
+        <h2 class="section-title">ລັກສະນະນິໄສຕາມປີເກີດ</h2>
+      </div>
+
+      <div class="animal-grid">
+        <div class="animal-card normal">
+          <div class="animal-head">ປີຊວດ (ປີໜູ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີສະຕິປັນຍາສະຫຼາດຫຼັກແຫຼມ,
+              ມີໄຫວພິບດີເລີດ ແລະ ປັບຕົວເຂົ້າກັບສະຖານະການຕ່າງໆ ໄດ້ຢ່າງວ່ອງໄວ.
+              ມັກຊອກຫາຄວາມຮູ້ໃໝ່ໆ ຢູ່ສະເໝີ, ມຸ່ງໝັ້ນໃນການຫາເງິນ ແລະ
+              ບໍລິຫານຈັດການເລື່ອງການເງິນໄດ້ເກັ່ງ. ມີມະນຸດສຳພັນດີ
+              ໝູ່ເພື່ອນມັກເຂົ້າຫາ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນຄິດຫຼາຍ,
+              ວິຕົກກັງວົນເກີນເຫດ ແລະ ມີຄວາມຂີ້ລະແວງໃນຕົວຄົນອື່ນສູງ. ບາງຄັ້ງປາກໄວ
+              ຫຼື
+              ເວົ້າຕົງເກີນໄປຈົນອາດເຮັດໃຫ້ຄົນອ້ອມຂ້າງເສຍຄວາມຮູ້ສຶກໄດ້ໂດຍບໍ່ເຈດຕະນາ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card normal">
+          <div class="animal-head">ປີສະລູ (ປີງົວ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong>
+              ເປັນສັນຍາລັກແຫ່ງຄວາມຂະຫຍັນຂັນແຂງ, ມີຄວາມອົດທົນ ແລະ ຄວາມທຸ້ມເທສູງ.
+              ເວົ້າຈິງເຮັດຈິງ, ມີຄວາມຮັບຜິດຊອບສູງຕໍ່ໜ້າທີ່ວຽກງານ ແລະ ຄອບຄົວ
+              ເຮັດໃຫ້ເປັນທີ່ພິ່ງພາ ແລະ ໄວ້ເນື້ອເຊື່ອໃຈໄດ້ເປັນຢ່າງດີ.
+              ມັກຄວາມໝັ້ນຄົງໃນຊີວິດ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ມີນິໄສດື້ດຶງ, ຫົວແຂງ,
+              ເມື່ອໄດ້ຕັດສິນໃຈຫຍັງແລ້ວແມ່ນຍາກທີ່ຈະປ່ຽນໃຈ.
+              ບາງຄັ້ງມັກເກັບຄວາມຮູ້ສຶກ ຫຼື
+              ຄວາມຄຽດໄວ້ກັບໂຕເອງຫຼາຍເກີນໄປຈົນອາດລະເບີດອອກມາໄດ້.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card normal">
+          <div class="animal-head">ປີຂານ (ປີເສືອ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຄວາມເປັນຜູ້ນຳສູງໂດຍທຳມະຊາດ,
+              ມີຄວາມກ້າຫານ, ເດັດດ່ຽວ ແລະ ບໍ່ເຄີຍຢ້ານກົວຕໍ່ອຸປະສັກ. ຮັກກຽດສັກສີ
+              ແລະ ອິດສະຫຼະພາບຂອງຕົນເອງເປັນທີ່ສຸດ, ມັກຄວາມທ້າທາຍ. ເປັນຄົນໃຈກວ້າງ,
+              ຈິງໃຈ ແລະ ພ້ອມປົກປ້ອງຄົນຮັກເຕັມທີ່.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນອາລົມຮ້ອນ, ໃຈຮ້ອນ,
+              ຄິດໄວເຮັດໄວຈົນບາງຄັ້ງຂາດຄວາມຮອບຄອບ. ມີຄວາມເອົາແຕ່ໃຈຕົນເອງສູງ ແລະ
+              ບໍ່ມັກໃຫ້ໃຜມາອອກຄຳສັ່ງ ຫຼື ບັງຄັບ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card gold">
+          <div class="animal-head">ປີເຖາະ (ປີກະຕ່າຍ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຈິດໃຈອ່ອນໂຍນ, ສຸພາບຮຽບຮ້ອຍ ແລະ
+              ຮັກຄວາມສະຫງົບເປັນຊີວິດຈິດໃຈ. ມີວາທະສິນທີ່ດີ, ເຂົ້າກັບຄົນງ່າຍ ແລະ
+              ມີລົດນິຍົມດີເລີດໃນການໃຊ້ຊີວິດ. ເປັນນັກປະນີປະນອມທີ່ເກັ່ງ,
+              ບໍ່ມັກການຂັດແຍ້ງ ຫຼື ການຜິດຖຽງກັນ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ຍ້ອນຮັກຄວາມປອດໄພ ແລະ
+              ບໍ່ມັກຄວາມສ່ຽງ, ບາງຄັ້ງຈຶ່ງເຮັດໃຫ້ກາຍເປັນຄົນໂລເລ, ຕັດສິນໃຈຊ້າ,
+              ຂີ້ຢ້ານ ແລະ ມັກຫຼີກເລ່ຽງບັນຫາຫຼາຍກວ່າການປະເຊີນໜ້າ
+              ເຮັດໃຫ້ພາດໂອກາດດີໆ ໄດ້.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card gold">
+          <div class="animal-head">ປີມະໂຣງ (ປີງູໃຫຍ່)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ເປັນປີແຫ່ງພະລັງອຳນາດ ແລະ
+              ວາດສະໜາສູງ. ມີສະເໜ່ດຶງດູດ, ມີຄວາມທະເຍີທະຍານ ແລະ
+              ກະຕືລືລົ້ນໃນການສ້າງຄວາມສຳເລັດ. ເປັນຄົນໃຈກວ້າງ, ມີຄວາມເມດຕາ ແລະ
+              ມັກຊ່ວຍເຫຼືອສັງຄົມ. ຮັກຄວາມສົມບູນແບບ (Perfectionist)
+              ເຮັດຫຍັງກໍຕ້ອງດີທີ່ສຸດ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນໃຈຮ້ອນ,
+              ເອົາຄວາມຄິດຂອງຕົນເອງເປັນໃຫຍ່, ບາງຄັ້ງເບິ່ງຄືເປັນຄົນເຜດັດການ ຫຼື
+              ຍິ່ງທະນົງຕົວເກີນໄປ, ແລະ ຍາກທີ່ຈະຍອມຮັບຄວາມພ່າຍແພ້ ຫຼື
+              ຄຳຕຳນິຈາກຄົນອື່ນ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card gold">
+          <div class="animal-head">ປີມະເສັງ (ປີງູນ້ອຍ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີສະຕິປັນຍາເລິກເຊິ່ງ, ສະຫຼາດງຽບ
+              ແລະ ມີລາງສັງຫອນທີ່ຂ້ອນຂ້າງແມ້ນຍຳ.
+              ມັກການຄິດວິເຄາະຢ່າງຮອບຄອບກ່ອນຈະລົງມືເຮັດຫຍັງ, ມີຄວາມສຸຂຸມ ແລະ
+              ຮັກຄວາມສະຫງົບ. ມີສະເໜ່ແບບລຶກລັບໜ້າຄົ້ນຫາ ແລະ
+              ເກັບຄວາມຮູ້ສຶກໄດ້ເກັ່ງຫຼາຍ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນໂລກສ່ວນຕົວສູງ, ຂີ້ລະແວງ,
+              ບໍ່ຄ່ອຍໄວ້ໃຈໃຜງ່າຍໆ. ໃນດ້ານຄວາມຮັກ ຈະເປັນຄົນທີ່ມີຄວາມຂີ້ຫຶງຫວງ ແລະ
+              ສະແດງຄວາມເປັນເຈົ້າຂອງສູງຫຼາຍ ຖ້າຮັກໃຜແລ້ວຈະທຸ້ມເທຈົນສຸດໂຕ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card danger">
+          <div class="animal-head">ປີມະເມຍ (ປີມ້າ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong>
+              ເປັນຕົວແທນແຫ່ງຄວາມຮັກອິດສະຫຼะພາບ, ມີພະລັງງານລົ້ນເຫຼືອ ແລະ
+              ຮັກຄວາມມ່ວນຊື່ນ. ມັກເຂົ້າສັງຄົມ, ເວົ້າຈາສະໜຸກສະໜານ
+              ເຮັດໃຫ້ມີໝູ່ເພື່ອນຫຼວງຫຼາຍ. ມັກການເດີນທາງທ່ອງທ່ຽວ,
+              ໃນດ້ານການງານເປັນຄົນຫົວໄວ, ຄິດໄວເຮັດໄວ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນທີ່ຂາດຄວາມອົດທົນໃນໄລຍະຍາວ,
+              ເບື່ອງ່າຍໜ່າຍໄວ, ອາລົມປ່ຽນແປງງ່າຍ ແລະ
+              ບາງຄັ້ງກໍໃຈຮ້ອນເກີນໄປຈົນເຮັດໃຫ້ວຽກງານທີ່ວາງແຜນໄວ້ຕ້ອງຫຼົ້ມເຫຼວໄດ້ງ່າຍ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card danger">
+          <div class="animal-head">ປີມະແມ (ປີແບ້)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຈິດໃຈເມດຕາກະລຸນา, ອ່ອນໂຍນ ແລະ
+              ມີຄວາມອົບອຸ່ນສູງ. ມີຈິດວິນຍານຂອງສິລະປິນ, ຮັກທຳມະຊາດ, ສິລະປະ ແລະ
+              ສຽງດົນຕີ. ເປັນຄົນທີ່ແຄຣ໌ຄວາມຮູ້ສຶກ ແລະ
+              ເຫັນອົກເຫັນໃຈຄົນອື່ນສູງຫຼາຍ,
+              ພ້ອມທີ່ຈະເສຍສະຫຼະເພື່ອຄວາມສຸກຂອງສ່ວນລວມ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ຍ້ອນຄວາມອ່ອນໄຫວນີ້,
+              ຈຶ່ງເຮັດໃຫ້ມັກເປັນຄົນຄິດຫຼາຍ, ວິຕົກກັງວົນເກີນເຫດ, ຂີ້ນ້ອຍໃຈງ່າຍ
+              ແລະ ບໍ່ຄ່ອຍມີຄວາມໝັ້ນໃຈໃນຕົວເອງ
+              ມັກເພິ່ງພາການຕັດສິນໃຈຈາກຄົນອື່ນຫຼາຍເກີນໄປ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card danger">
+          <div class="animal-head">ປີວອກ (ປີລີງ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຄວາມສະຫຼາດຫຼັກແຫຼມ,
+              ມີໄຫວພິບປະຕິພານດີເລີດ ແລະ ມີຄວາມຄິດສ້າງສັນສູງ.
+              ສາມາດປັບຕົວເຂົ້າກັບທຸກສະພາບແວດລ້ອມ ແລະ ທຸກກຸ່ມຄົນໄດ້ຢ່າງຮວດໄວ.
+              ເປັນຄົນມີອາລົມຂັນ, ມັກຄວາມສະໜຸກສະໜານ ແລະ
+              ແກ້ໄຂບັນຫາສະເພາະໜ້າໄດ້ເກັ່ງ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນເບື່ອງ່າຍ, ຂາດຄວາມຈິງຈັງ
+              ແລະ ຄວາມສະໝ່ຳສະເໝີ.
+              ບາງຄັ້ງມັກຫຼິ້ນຫຼາຍເກີນໄປຈົນເບິ່ງຄືບໍ່ມີຄວາມຮັບຜິດຊອບ ແລະ
+              ອາດຈະມີນິໄສມັກມີເລ່ຫຼ່ຽມຫຼາຍໃນບາງເທື່ອ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card normal">
+          <div class="animal-head">ປີລະກາ (ປີໄກ່)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຄວາມະຫຍັນຂັນແຂງ,
+              ຮັກຄວາມກ້າວໜ້າ ແລະ ມີຄວາມຊື່ສັດສູງ. ມັກຄວາມເປັນລະບຽບຮຽບຮ້ອຍ,
+              ມີການວາງແຜນຊີວິດທີ່ຊັດເຈນ. ມັກການແຕ່ງຕົວ
+              ດູແລຮູບຮ່າງໜ້າຕາໃຫ້ເບິ່ງດີ ແລະ ໂດດເດັ່ນຢູ່ສະເໝີ.
+              ເວົ້າຈາຕົງໄປຕົງມາ, ບໍ່ມັກການຕົວະຢົວະ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong>
+              ຄວາມເປັນຄົນປາກຕົງເກີນໄປຈົນກາຍເປັນການວິພາກວິຈານ ຫຼື ຈັບຜິດຄົນອື່ນ.
+              ມັກໂອ້ອວດຄວາມສາມາດຂອງຕົນເອງໃນບາງຄັ້ງ ແລະ ເປັນຄົນຂີ້ດື້
+              ບໍ່ຄ່ອຍຍອມຟັງຄວາມຄິດເຫັນຂອງໃຜງ່າຍໆ.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card normal">
+          <div class="animal-head">ປີຈໍ (ປີໝາ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ເປັນສັນຍາລັກແຫ່ງຄວາມຊື່ສັດ,
+              ຄຸນນະທຳ ແລະ ຄວາມຈົງຮັກພັກດີສູງສຸດ. ຮັກຄວາມຍຸດຕິທຳ,
+              ຈິງໃຈກັບໝູ່ເພື່ອນ ແລະ ຄົນຮັກແບບສຸດຊີວິດ,
+              ພ້ອມຕໍ່ສູ້ເພື່ອຄວາມຖືກຕ້ອງ. ມີຄວາມຮັບຜິດຊອບສູງ ແລະ
+              ເປັນຜູ້ຟັງທີ່ດີ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ມັກເປັນຄົນມອງໂລກໃນແງ່ຮ້າຍ,
+              ວິຕົກກັງວົນກັບອະນາຄົດຫຼາຍເກີນໄປ ແລະ ຂີ້ລະແວງ.
+              ຖ້າຫາກຖືກຄົນອື່ນຫັກຫຼັງ ຫຼື ເຮັດໃຫ້ເຈັບໃຈ ຈະກາຍເປັນຄົນຝັງໃຈ,
+              ເຈົ້າຄິດເຈົ້າແຄ້ນ ແລະ ຍາກທີ່ຈະຍົກໂທດໃຫ້.
+            </p>
+          </div>
+        </div>
+
+        <div class="animal-card normal">
+          <div class="animal-head">ປີກຸນ (ປີໝູ)</div>
+          <div class="animal-text">
+            <p>
+              <strong>✨ ລັກສະນະເດັ່ນ:</strong> ມີຈິດໃຈດີງາມ, ເມດຕາກະລຸນາ,
+              ມີຄວາມຊື່ສັດ ແລະ ຈິງໃຈຕໍ່ທຸກຄົນ. ມັກຄວາມສະຫງົບ,
+              ການໃຊ້ຊີວິດແບບລຽບງ່າຍ, ບໍ່ມັກການແກ່ງແຍ່ງຊິງດີຊິງເດັ່ນກັບໃຜ.
+              ເປັນຄົນໃຈກວ້າງ, ມັກການແບ່ງປັນ ແລະ ມັກມີໂຊກລາບໃນເລື່ອງການກິນຢູ່ ຫຼື
+              ມີຄົນຄອຍອຸປະຖຳ.
+            </p>
+            <p>
+              <strong>⚠️ ຂໍ້ຄວນລະວັງ:</strong> ເປັນຄົນໃຈດີ ແລະ
+              ເຊື່ອຄົນງ່າຍເກີນໄປ ຈົນເຮັດໃຫ້ມັກຖືກຄົນອື່ນຫຼອກລວງ ຫຼື
+              ເອົາປຽບໄດ້ງ່າຍ. ບາງຄັ້ງກໍຂີ້ຄ້ານ ຫຼື
+              ຮັກຄວາມສະດວກສະບາຍຫຼາຍເກີນໄປຈົນຂາດຄວາມກະຕືລືລົ້ນ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-section">
+        <div class="disclaimer-box">
+          <span class="disclaimer-icon">⚠️</span>
+          <div class="disclaimer-content">
+            <h4>ຂໍ້ຄວນພิຈາລະນາ</h4>
+            <p>
+              ກະລຸນາພິຈາລະນາຢ່າງຮອບຄອບ ນີ້ຄືຄວາມເຊື່ອສ່ວນບຸກຄົນ ແລະ
+              ວິຖີຊີວິດພື້ນເມືອງ ທີ່ຈັດເຮັດຂຶ້ນເພື່ອຄວາມບັນເທີງ ແລະ
+              ສຶກສາວັດທະນະທຳເທົ່ານັ້ນ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
